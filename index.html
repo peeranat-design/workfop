@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>มาวัดน้ำหนักกันนะครับ</h1>
+    <input type="number" id="weight" placeholder="กรอกน้ําหนัก(กิโลกรัม)">
+    <br>
+    <input type="number" id="height" placeholder="กรอกส่วนสูง(เซนติเมตร)">
+    <br>
+    <button onclick="calculatarea()">คำนวณ</button>
+
+    <p id="result"></p>
+    <p id="demo" style="font-size: 120px;"></p>
+    <p id="demo2" style="font-size: 120px;"></p>
+
+    <script>
+        function calculatarea() {
+    weight = document.getElementById("weight").value;
+    height = document.getElementById("height").value;
+
+    height = height / 100;
+
+    bmin = weight / (height * height);
+
+    if (bmin < 18.5) {
+        resultText = "ผอม";
+    }
+    else if (bmin < 23) {
+        resultText = "ปกติ";
+    }
+    else if (bmin < 25) {
+        resultText = "น้ำหนักเกิน";
+    }
+    else {
+        resultText = "อ้วน";
+    }
+    document.getElementById("result").innerHTML =
+    "แปลผลออกมาแล้วเลขของคุณคือ " + bmin.toFixed(1) + "<br>ดังนั้นตอนนี้สถานะของคุณก็คือ: " + resultText;
+    
+    }
+    </script>
+</body>
+</html>
